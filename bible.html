@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bible Verse Design</title>
+</head>
+
+<body style="margin:0; font-family:Arial;">
+
+<!-- =====================================================
+     BIBLE VERSE DESIGN (PLAIN → DESIGNED → PLAIN)
+     This section demonstrates DOM manipulation by applying
+     and removing styles dynamically using JavaScript.
+===================================================== -->
+
+<div id="container" style="
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:white;
+">
+
+    <!-- Verse Card (starts plain) -->
+    <div id="card" style="
+        padding:20px;
+        text-align:center;
+    ">
+
+        <!-- Title -->
+        <h2 id="title">Philippians 4:13</h2>
+
+        <!-- Verse -->
+        <p id="verse">
+            "I can do all things through Christ who strengthens me."
+        </p>
+
+        <br>
+
+        <!-- Buttons -->
+        <button onclick="addDesign()">Add Design</button>
+        <button onclick="removeDesign()">Remove Design</button>
+
+    </div>
+
+</div>
+
+<script>
+
+/* =====================================================
+   FUNCTION: addDesign()
+   PURPOSE: Applies a "biblical-themed" design
+   - Adds gradient background
+   - Styles the card (shadow, rounded corners)
+   - Changes font and colors
+===================================================== */
+function addDesign() {
+
+    // Change background to gold gradient
+    document.getElementById("container").style.background =
+        "linear-gradient(to right, #d4af37, #f5deb3)";
+
+    // Style the card
+    let card = document.getElementById("card");
+    card.style.background = "white";
+    card.style.borderRadius = "15px";
+    card.style.boxShadow = "0px 4px 15px rgba(0,0,0,0.3)";
+    card.style.padding = "40px";
+
+    // Change font to a more classic style
+    card.style.fontFamily = "Georgia";
+
+    // Emphasize verse
+    document.getElementById("verse").style.fontSize = "20px";
+    document.getElementById("verse").style.color = "darkgoldenrod";
+
+    // Emphasize title
+    document.getElementById("title").style.color = "darkred";
+}
+
+
+/* =====================================================
+   FUNCTION: removeDesign()
+   PURPOSE: Returns the page to its original plain look
+===================================================== */
+function removeDesign() {
+
+    // Reset background
+    document.getElementById("container").style.background = "white";
+
+    // Reset card
+    let card = document.getElementById("card");
+    card.style.background = "transparent";
+    card.style.borderRadius = "0px";
+    card.style.boxShadow = "none";
+    card.style.padding = "20px";
+
+    // Reset font
+    card.style.fontFamily = "Arial";
+
+    // Reset text styles
+    document.getElementById("verse").style.fontSize = "16px";
+    document.getElementById("verse").style.color = "black";
+    document.getElementById("title").style.color = "black";
+}
+
+</script>
+
+</body>
+</html>

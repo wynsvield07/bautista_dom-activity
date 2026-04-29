@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Wynsvield Gacha Café Inventory</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #1e1e2f;
+            color: white;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #ffcc70;
+        }
+
+        input {
+            margin: 5px;
+            padding: 5px;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin-top: 10px;
+            background: #ffcc70;
+            border: none;
+            cursor: pointer;
+        }
+
+        table {
+            margin-top: 20px;
+            border-collapse: collapse;
+            width: 350px;
+            background: white;
+            color: black;
+        }
+
+        th {
+            background: #ffcc70;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .editInput {
+            width: 70px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<!-- =========================================
+     WYNSVIELD GACHA CAFÉ INVENTORY SYSTEM
+     - Add café/gacha items
+     - Double click quantity to edit
+========================================= -->
+
+<h1>☕ Wynsvield Gacha Café Inventory</h1>
+
+<!-- Input Fields -->
+<label>Item:</label>
+<input type="text" id="itemName" placeholder="e.g. Milk Tea, Gacha Ticket">
+
+<br>
+
+<label>Quantity:</label>
+<input type="number" id="itemQty" placeholder="e.g. 100">
+
+<br>
+
+<button onclick="addItem()">Add to Inventory</button>
+
+<br><br>
+
+<!-- Table -->
+<table id="inventoryTable">
+    <tr>
+        <th>Item</th>
+        <th>Quantity</th>
+    </tr>
+
+    <!-- Sample starting item -->
+    <tr>
+        <td>Milk Tea</td>
+        <td ondblclick="editQuantity(this)">50</td>
+    </tr>
+
+</table>
+
+<script>
+
+/* =========================================
+   FUNCTION: addItem()
+   PURPOSE: Adds new café item to inventory
+========================================= */
+function addItem() {
+
+    let name = document.getElementById("itemName").value;
+    let qty = document.getElementById("itemQty").value;
+
+    if (name === "" || qty === "") {
+        alert("Please fill all fields!");
+        return;
+    }
+
+    let table = document.getElementById("inventoryTable");
+    let row = table.insertRow();
+
+    let cell1 = row.insertCell(0);
+    let cell2 = row.insertCell(1);
+
+    cell1.textContent = name;
+    cell2.textContent = qty;
+
+    // Enable editing
+    cell2.ondblclick = function () {
+        editQuantity(cell2);
+    };
+
+    // Clear inputs
+    document.getElementById("itemName").value = "";
+    document.getElementById("itemQty").value = "";
+}
+
+
+/* =========================================
+   FUNCTION: editQuantity(cell)
+   PURPOSE: Turns quantity into editable input
+========================================= */
+function editQuantity(cell) {
+
+    let currentValue = cell.textContent;
+
+    let input = document.createElement("input");
+    input.type = "number";
+    input.value = currentValue;
+    input.className = "editInput";
+
+    cell.textContent = "";
+    cell.appendChild(input);
+
+    input.focus();
+
+    // Save on ENTER
+    input.onkeypress = function (event) {
+        if (event.key === "Enter") {
+            saveQuantity(cell, input.value);
+        }
+    };
+
+    // Save on click outside
+    input.onblur = function () {
+        saveQuantity(cell, input.value);
+    };
+}
+
+
+/* =========================================
+   FUNCTION: saveQuantity(cell, value)
+   PURPOSE: Saves updated quantity
+========================================= */
+function saveQuantity(cell, value) {
+
+    if (value === "" || value < 0) {
+        alert("Invalid quantity!");
+        cell.textContent = "0";
+        return;
+    }
+
+    cell.textContent = value;
+
+    // Re-enable editing
+    cell.ondblclick = function () {
+        editQuantity(cell);
+    };
+}
+
+</script>
+
+</body>
+</html>

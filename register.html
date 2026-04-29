@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Username Password Input</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        input {
+            display: block;
+            width: 200px;
+            margin: 10px auto;
+            padding: 8px;
+        }
+
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        #message {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<!-- =========================================
+     USERNAME & PASSWORD FORM
+     This form validates password rules before
+     allowing registration.
+========================================= -->
+
+<div class="container">
+
+    <h2>Register</h2>
+
+    <!-- Username Input -->
+    <input type="text" id="username" placeholder="Enter Username">
+
+    <!-- Password Input -->
+    <input type="password" id="password" placeholder="Enter Password">
+
+    <!-- Register Button -->
+    <button onclick="validateForm()">Register</button>
+
+    <!-- Message Output -->
+    <p id="message"></p>
+
+</div>
+
+<script>
+
+/* =========================================
+   FUNCTION: validateForm()
+   PURPOSE: Checks password rules before allowing registration
+========================================= */
+function validateForm() {
+
+    let password = document.getElementById("password").value;
+    let message = document.getElementById("message");
+
+    // Reset message
+    message.style.color = "red";
+
+    // Rule 1: Minimum 8 characters
+    if (password.length < 8) {
+        message.textContent = "❌ Password must be at least 8 characters long.";
+        return;
+    }
+
+    // Rule 2: Password should not be numbers only
+    if (/^\d+$/.test(password)) {
+        message.textContent = "❌ Password cannot be numbers only.";
+        return;
+    }
+
+    // Rule 3: Must contain both uppercase and lowercase
+    if (!( /[a-z]/.test(password) && /[A-Z]/.test(password) )) {
+        message.textContent = "❌ Password must include both uppercase and lowercase letters.";
+        return;
+    }
+
+    // If all conditions are passed
+    message.style.color = "green";
+    message.textContent = "✅ Registration Successful!";
+}
+
+</script>
+
+</body>
+</html>
